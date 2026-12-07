@@ -1,0 +1,145 @@
+-- Real output of 05_Intermediate_Queries.sql, run on MySQL 8.0.46-0ubuntu0.24.04.5 (mysql client, --table format)
+-- Data set is deterministic, so you should see the same rows in MySQL Workbench.
+
++------------+----------------+--------------+-----------------+
+| Account_ID | Customer_Name  | Account_Type | Account_Balance |
++------------+----------------+--------------+-----------------+
+|          1 | Shreya Thakur  | Salary       |         1250.50 |
+|          2 | Ashok Kulkarni | Salary       |         4689.50 |
+|          3 | Tarun Saxena   | Savings      |         3480.00 |
+|          4 | Swati Kulkarni | Savings      |         4125.75 |
+|          5 | Ravi Gill      | Savings      |          980.25 |
+|          6 | Aditya Chopra  | Current      |         2210.00 |
+|          7 | Anjali Mishra  | Savings      |         4999.00 |
+|          8 | Farah Mehta    | Savings      |            0.00 |
+|          9 | Nitin Kulkarni | Current      |        37867.06 |
+|         10 | Pooja Bose     | Savings      |        11729.05 |
++------------+----------------+--------------+-----------------+
++------------+----------------+------------------------------+-----------------+
+| Account_ID | Customer_Name  | Branch_Name                  | Account_Balance |
++------------+----------------+------------------------------+-----------------+
+|         16 | Vikram Pillai  | Mumbai Fort Branch           |      2845120.50 |
+|         17 | Rohit Nair     | Chennai T Nagar Branch       |      2310480.75 |
+|         61 | Mohit Khan     | Delhi Connaught Place Branch |       594681.55 |
+|         25 | Rohit Nair     | Chennai T Nagar Branch       |       310305.18 |
+|         50 | Gaurav Rao     | Delhi Connaught Place Branch |       309877.88 |
+|         43 | Kavita Nair    | Bengaluru MG Road Branch     |       241366.31 |
+|         13 | Kavita Yadav   | Delhi Connaught Place Branch |       231314.84 |
+|         67 | Deepak Shah    | Bengaluru MG Road Branch     |       223156.29 |
+|         31 | Lakshmi Thakur | Delhi Connaught Place Branch |       170464.05 |
+|         35 | Simran Singh   | Mumbai Fort Branch           |       145119.06 |
++------------+----------------+------------------------------+-----------------+
++-------------+------------------+--------------------+
+| Customer_ID | Customer_Name    | Number_Of_Accounts |
++-------------+------------------+--------------------+
+|           8 | Swati Thakur     |                  0 |
+|          21 | Arjun Shah       |                  0 |
+|          24 | Deepak Fernandes |                  0 |
+|          25 | Rekha Malhotra   |                  0 |
+|          39 | Gaurav Singh     |                  0 |
+|          46 | Pooja Fernandes  |                  0 |
+|          47 | Simran Mehta     |                  0 |
+|           1 | Kavita Malhotra  |                  1 |
+|           2 | Ravi Gill        |                  1 |
+|           3 | Sanjay Menon     |                  1 |
++-------------+------------------+--------------------+
++-----------+--------------------------------+--------------------+
+| Branch_ID | Branch_Name                    | Number_Of_Accounts |
++-----------+--------------------------------+--------------------+
+|         9 | Jaipur MI Road Branch          |                  0 |
+|        12 | Kochi Marine Drive Branch      |                  0 |
+|         6 | Kolkata Park Street Branch     |                  2 |
+|        11 | Chandigarh Sector 17 Branch    |                  3 |
+|         8 | Ahmedabad CG Road Branch       |                  4 |
+|        10 | Lucknow Hazratganj Branch      |                  5 |
+|         7 | Pune Koregaon Park Branch      |                  6 |
+|         4 | Hyderabad Banjara Hills Branch |                  8 |
+|         5 | Chennai T Nagar Branch         |                  9 |
+|         1 | Mumbai Fort Branch             |                 10 |
+|         3 | Bengaluru MG Road Branch       |                 11 |
+|         2 | Delhi Connaught Place Branch   |                 17 |
++-----------+--------------------------------+--------------------+
++--------------+----------+-------------+
+| Account_Type | Accounts | Avg_Balance |
++--------------+----------+-------------+
+| Salary       |       20 |    25647.78 |
+| Savings      |       38 |    45047.37 |
+| Current      |       17 |   400657.43 |
++--------------+----------+-------------+
++-----------+-----------+
+| City      | Customers |
++-----------+-----------+
+| Delhi     |        12 |
+| Bengaluru |         8 |
+| Mumbai    |         7 |
+| Lucknow   |         5 |
+| Pune      |         5 |
++-----------+-----------+
++------------+-------------------------+
+| Account_ID | Successful_Transactions |
++------------+-------------------------+
+|          9 |                      44 |
+|         14 |                      30 |
+|         50 |                      20 |
+|         73 |                      20 |
++------------+-------------------------+
++------------+-----------------+------------------+
+| Account_ID | Account_Balance | Balance_Category |
++------------+-----------------+------------------+
+|         16 |      2845120.50 | High             |
+|         17 |      2310480.75 | High             |
+|         61 |       594681.55 | High             |
+|         25 |       310305.18 | High             |
+|         50 |       309877.88 | High             |
+|         43 |       241366.31 | High             |
+|         13 |       231314.84 | High             |
+|         67 |       223156.29 | High             |
+|         31 |       170464.05 | High             |
+|         35 |       145119.06 | High             |
++------------+-----------------+------------------+
++-----------------+----------+--------------+-------------+
+| Total_Customers | Under_30 | Age_30_to_49 | Age_50_Plus |
++-----------------+----------+--------------+-------------+
+|              60 |       11 |           36 |          13 |
++-----------------+----------+--------------+-------------+
++----------------+---------------------+------------+------+------+------------+-----------+------+-------------+
+| Transaction_ID | Transaction_Date    | Just_Date  | Yr   | Mth  | Month_Name | Weekday   | Hr   | Formatted   |
++----------------+---------------------+------------+------+------+------------+-----------+------+-------------+
+|              1 | 2025-01-01 15:44:48 | 2025-01-01 | 2025 |    1 | January    | Wednesday |   15 | 01-Jan-2025 |
+|              2 | 2025-01-03 13:22:09 | 2025-01-03 | 2025 |    1 | January    | Friday    |   13 | 03-Jan-2025 |
+|              3 | 2025-01-03 16:04:41 | 2025-01-03 | 2025 |    1 | January    | Friday    |   16 | 03-Jan-2025 |
+|              4 | 2025-01-04 11:11:36 | 2025-01-04 | 2025 |    1 | January    | Saturday  |   11 | 04-Jan-2025 |
+|              5 | 2025-01-05 08:53:11 | 2025-01-05 | 2025 |    1 | January    | Sunday    |    8 | 05-Jan-2025 |
++----------------+---------------------+------------+------+------+------------+-----------+------+-------------+
++------------+-------------------+-----------+------------+
+| Account_ID | Account_Open_Date | Days_Open | Years_Open |
++------------+-------------------+-----------+------------+
+|         38 | 2018-02-18        |      2873 |          7 |
+|         70 | 2018-04-24        |      2808 |          7 |
+|          6 | 2018-06-15        |      2756 |          7 |
+|         18 | 2018-07-12        |      2729 |          7 |
+|         29 | 2018-07-25        |      2716 |          7 |
++------------+-------------------+-----------+------------+
++---------+-----------------+---------------+
+| Loan_ID | Loan_Start_Date | First_EMI_Due |
++---------+-----------------+---------------+
+|       1 | 2024-06-28      | 2024-07-28    |
+|       2 | 2024-05-10      | 2024-06-10    |
+|       3 | 2024-04-05      | 2024-05-05    |
+|       4 | 2025-05-18      | 2025-06-18    |
+|       5 | 2024-04-26      | 2024-05-26    |
++---------+-----------------+---------------+
++-------------+-----------------+-----------------+-----------------------------+--------------+--------------+---------+--------------+--------------+-------------+
+| Customer_ID | Full_Name       | Last_Name_Upper | Email_Lower                 | Email_Length | Email_Domain | Initial | Masked_Phone | Replace_Demo | Trim_Demo   |
++-------------+-----------------+-----------------+-----------------------------+--------------+--------------+---------+--------------+--------------+-------------+
+|           1 | Kavita Malhotra | MALHOTRA        | kavita.malhotra@example.com |           27 | example.com  | K       | 65XXXXXX10   | 656*316610   | padded text |
+|           2 | Ravi Gill       | GILL            | ravi.gill@example.com       |           21 | example.com  | R       | 73XXXXXX09   | 730367580*   | padded text |
+|           3 | Sanjay Menon    | MENON           | sanjay.menon@example.com    |           24 | example.com  | S       | 81XXXXXX58   | 81*747*258   | padded text |
+|           4 | Anita Gill      | GILL            | anita.gill@example.com      |           22 | example.com  | A       | 65XXXXXX94   | 65*35388*4   | padded text |
+|           5 | Farah Mehta     | MEHTA           | farah.mehta@example.com     |           23 | example.com  | F       | 70XXXXXX92   | 705*8*88*2   | padded text |
++-------------+-----------------+-----------------+-----------------------------+--------------+--------------+---------+--------------+--------------+-------------+
++-----------------------+
+| Transfer_Descriptions |
++-----------------------+
+|                   109 |
++-----------------------+

@@ -1,0 +1,535 @@
+-- Real output of 07_Business_Analysis.sql, run on MySQL 8.0.46-0ubuntu0.24.04.5 (mysql client, --table format)
+-- Data set is deterministic, so you should see the same rows in MySQL Workbench.
+
++-----------------+
+| Total_Customers |
++-----------------+
+|              60 |
++-----------------+
++------------+-----------+
+| City       | Customers |
++------------+-----------+
+| Delhi      |        12 |
+| Bengaluru  |         8 |
+| Mumbai     |         7 |
+| Lucknow    |         5 |
+| Pune       |         5 |
+| Ahmedabad  |         4 |
+| Chennai    |         4 |
+| Hyderabad  |         4 |
+| Surat      |         4 |
+| Kolkata    |         2 |
+| Chandigarh |         1 |
+| Indore     |         1 |
+| Jaipur     |         1 |
+| Kochi      |         1 |
+| Nagpur     |         1 |
++------------+-----------+
++----------+-------------+-----------------+-----+-----------+
+| Category | Customer_ID | Customer_Name   | Age | City      |
++----------+-------------+-----------------+-----+-----------+
+| Oldest   |           5 | Farah Mehta     |  74 | Hyderabad |
+| Youngest |           1 | Kavita Malhotra |  19 | Mumbai    |
++----------+-------------+-----------------+-----+-----------+
++-------------+-----------------+-----------+-------------------+
+| Customer_ID | Customer_Name   | City      | Registration_Date |
++-------------+-----------------+-----------+-------------------+
+|          60 | Vikram Pillai   | Mumbai    | 2023-01-22        |
+|          27 | Amit Menon      | Kochi     | 2023-04-08        |
+|           5 | Farah Mehta     | Hyderabad | 2023-10-07        |
+|          30 | Pranav Kulkarni | Delhi     | 2023-11-15        |
+|          20 | Anjali Mishra   | Pune      | 2023-12-20        |
+|          55 | Nisha Menon     | Surat     | 2023-12-28        |
++-------------+-----------------+-----------+-------------------+
++-------------+---------------+--------------------+-------------------------+
+| Customer_ID | Customer_Name | Number_Of_Accounts | Account_Types           |
++-------------+---------------+--------------------+-------------------------+
+|          32 | Kavita Yadav  |                  3 | Salary,Salary,Savings   |
+|          43 | Pooja Bose    |                  3 | Savings,Savings,Savings |
+|          44 | Neha Iyer     |                  3 | Salary,Salary,Salary    |
+|           7 | Rohit Saxena  |                  2 | Savings,Salary          |
+|          13 | Sneha Agarwal |                  2 | Savings,Savings         |
+|          15 | Shreya Verma  |                  2 | Salary,Savings          |
+|          17 | Faisal Singh  |                  2 | Current,Salary          |
+|          22 | Rohit Nair    |                  2 | Current,Savings         |
+|          26 | Shreya Thakur |                  2 | Salary,Savings          |
+|          28 | Tanvi Desai   |                  2 | Savings,Savings         |
+|          29 | Ravi Menon    |                  2 | Savings,Salary          |
+|          36 | Gaurav Rao    |                  2 | Savings,Savings         |
+|          41 | Priya Pillai  |                  2 | Savings,Current         |
+|          42 | Anjali Joshi  |                  2 | Salary,Savings          |
+|          45 | Kavita Nair   |                  2 | Current,Savings         |
+|          48 | Joseph Kapoor |                  2 | Savings,Current         |
+|          51 | Simran Singh  |                  2 | Current,Savings         |
+|          53 | Simran Yadav  |                  2 | Savings,Salary          |
+|          60 | Vikram Pillai |                  2 | Current,Current         |
++-------------+---------------+--------------------+-------------------------+
++-------------+------------------+-----------+-------------------+
+| Customer_ID | Customer_Name    | City      | Registration_Date |
++-------------+------------------+-----------+-------------------+
+|           8 | Swati Thakur     | Jaipur    | 2024-12-02        |
+|          21 | Arjun Shah       | Surat     | 2022-06-13        |
+|          24 | Deepak Fernandes | Lucknow   | 2021-12-20        |
+|          25 | Rekha Malhotra   | Pune      | 2022-08-11        |
+|          39 | Gaurav Singh     | Indore    | 2024-12-06        |
+|          46 | Pooja Fernandes  | Bengaluru | 2019-12-08        |
+|          47 | Simran Mehta     | Delhi     | 2021-09-10        |
++-------------+------------------+-----------+-------------------+
++----------------+----------+
+| Account_Status | Accounts |
++----------------+----------+
+| Active         |       61 |
+| Inactive       |        9 |
+| Closed         |        5 |
++----------------+----------+
++-------------+----------------+----------+---------------+
+| Customer_ID | Customer_Name  | Accounts | Total_Balance |
++-------------+----------------+----------+---------------+
+|          60 | Vikram Pillai  |        2 |    2845469.77 |
+|          22 | Rohit Nair     |        2 |    2620785.93 |
+|          12 | Mohit Khan     |        1 |     594681.55 |
+|          36 | Gaurav Rao     |        2 |     318272.60 |
+|          32 | Kavita Yadav   |        3 |     272370.28 |
+|          45 | Kavita Nair    |        2 |     245524.93 |
+|          11 | Deepak Shah    |        1 |     223156.29 |
+|          52 | Lakshmi Thakur |        1 |     170464.05 |
+|          51 | Simran Singh   |        2 |     155107.64 |
+|          48 | Joseph Kapoor  |        2 |     148923.84 |
++-------------+----------------+----------+---------------+
++--------------------------+-------------------------+
+| Avg_Balance_All_Accounts | Avg_Balance_Active_Only |
++--------------------------+-------------------------+
+|                120479.09 |               147079.88 |
++--------------------------+-------------------------+
++------------+-------------+--------------+----------------+-----------------+
+| Account_ID | Customer_ID | Account_Type | Account_Status | Account_Balance |
++------------+-------------+--------------+----------------+-----------------+
+|         71 |           7 | Salary       | Closed         |            0.00 |
+|         62 |          53 | Salary       | Closed         |            0.00 |
+|          8 |           5 | Savings      | Closed         |            0.00 |
+|         48 |          17 | Current      | Closed         |            0.00 |
+|         46 |          38 | Savings      | Closed         |            0.00 |
+|         60 |          60 | Current      | Inactive       |          349.27 |
+|          5 |           2 | Savings      | Active         |          980.25 |
+|          1 |          26 | Salary       | Active         |         1250.50 |
+|         30 |          29 | Salary       | Active         |         2102.49 |
+|          6 |          37 | Current      | Active         |         2210.00 |
+|         52 |          19 | Savings      | Active         |         2720.43 |
+|         72 |          42 | Savings      | Active         |         3022.04 |
+|          3 |          35 | Savings      | Active         |         3480.00 |
+|         19 |          13 | Savings      | Active         |         3732.35 |
+|          4 |           9 | Savings      | Active         |         4125.75 |
+|         47 |          45 | Savings      | Active         |         4158.62 |
+|         49 |          43 | Savings      | Active         |         4446.14 |
+|         21 |          59 | Savings      | Inactive       |         4469.30 |
+|          2 |          54 | Salary       | Inactive       |         4689.50 |
+|         12 |          49 | Salary       | Active         |         4911.80 |
+|         39 |          23 | Savings      | Active         |         4956.64 |
+|          7 |          20 | Savings      | Active         |         4999.00 |
++------------+-------------+--------------+----------------+-----------------+
++--------------+----------+-------------------------+
+| Account_Type | Accounts | Percent_Of_All_Accounts |
++--------------+----------+-------------------------+
+| Savings      |       38 |                    50.7 |
+| Salary       |       20 |                    26.7 |
+| Current      |       17 |                    22.7 |
++--------------+----------+-------------------------+
++-----------+--------------------------------+----------+---------------+
+| Branch_ID | Branch_Name                    | Accounts | Total_Balance |
++-----------+--------------------------------+----------+---------------+
+|         1 | Mumbai Fort Branch             |       10 |    3195012.08 |
+|         5 | Chennai T Nagar Branch         |        9 |    2808360.70 |
+|         2 | Delhi Connaught Place Branch   |       17 |    1618407.20 |
+|         3 | Bengaluru MG Road Branch       |       11 |     630030.14 |
+|        11 | Chandigarh Sector 17 Branch    |        3 |     256032.90 |
+|        10 | Lucknow Hazratganj Branch      |        5 |     139636.58 |
+|         6 | Kolkata Park Street Branch     |        2 |     117896.49 |
+|         8 | Ahmedabad CG Road Branch       |        4 |      95401.92 |
+|         7 | Pune Koregaon Park Branch      |        6 |      91795.56 |
+|         4 | Hyderabad Banjara Hills Branch |        8 |      83358.41 |
+|         9 | Jaipur MI Road Branch          |        0 |          0.00 |
+|        12 | Kochi Marine Drive Branch      |        0 |          0.00 |
++-----------+--------------------------------+----------+---------------+
++----------------+-------------------+--------------------------------+
+| Total_Deposits | Total_Withdrawals | Net_Deposits_Minus_Withdrawals |
++----------------+-------------------+--------------------------------+
+|    12672246.39 |        3475900.38 |                     9196346.01 |
++----------------+-------------------+--------------------------------+
++-------------+-----------------+--------------+--------------------------+
+| Customer_ID | Customer_Name   | Transactions | Total_Transaction_Amount |
++-------------+-----------------+--------------+--------------------------+
+|          18 | Nitin Kulkarni  |           44 |               4731505.38 |
+|          41 | Priya Pillai    |           21 |               2569472.92 |
+|          22 | Rohit Nair      |           12 |               1373219.57 |
+|          60 | Vikram Pillai   |           10 |               1300019.47 |
+|          51 | Simran Singh    |            9 |               1195594.17 |
+|          45 | Kavita Nair     |           10 |               1087698.82 |
+|          31 | Lakshmi Agarwal |           30 |                653083.94 |
+|          36 | Gaurav Rao      |           26 |                603906.90 |
+|          27 | Amit Menon      |            7 |                603308.45 |
+|          44 | Neha Iyer       |           17 |                521393.78 |
++-------------+-----------------+--------------+--------------------------+
++-------------+------------------+----------+
+| Customer_ID | Customer_Name    | Accounts |
++-------------+------------------+----------+
+|           5 | Farah Mehta      |        1 |
+|           8 | Swati Thakur     |        0 |
+|           9 | Swati Kulkarni   |        1 |
+|          16 | Rahul Nair       |        1 |
+|          20 | Anjali Mishra    |        1 |
+|          21 | Arjun Shah       |        0 |
+|          23 | Ritu Verma       |        1 |
+|          24 | Deepak Fernandes |        0 |
+|          25 | Rekha Malhotra   |        0 |
+|          30 | Pranav Kulkarni  |        1 |
+|          33 | Arjun Sharma     |        1 |
+|          38 | Mary Sharma      |        1 |
+|          39 | Gaurav Singh     |        0 |
+|          40 | Vikram Banerjee  |        1 |
+|          46 | Pooja Fernandes  |        0 |
+|          47 | Simran Mehta     |        0 |
+|          56 | Arjun Mehta      |        1 |
+|          59 | Rekha Kapoor     |        1 |
++-------------+------------------+----------+
++----------+----------------+------------+------------------+--------------------+---------------------+
+| Category | Transaction_ID | Account_ID | Transaction_Type | Transaction_Amount | Transaction_Date    |
++----------+----------------+------------+------------------+--------------------+---------------------+
+| Highest  |            272 |         73 | Deposit          |          297700.00 | 2025-09-12 19:13:45 |
+| Lowest   |            189 |         50 | Withdrawal       |             825.50 | 2025-07-05 19:23:41 |
++----------+----------------+------------+------------------+--------------------+---------------------+
++----------+--------------------+-------------------------+-------------------+
+| Tx_Month | Total_Transactions | Successful_Transactions | Successful_Amount |
++----------+--------------------+-------------------------+-------------------+
+| 2025-01  |                 30 |                      24 |        1595888.39 |
+| 2025-02  |                 35 |                      33 |        1229529.54 |
+| 2025-03  |                 24 |                      22 |        1601822.18 |
+| 2025-04  |                 35 |                      32 |        1198814.59 |
+| 2025-05  |                 27 |                      24 |        1104065.89 |
+| 2025-06  |                 29 |                      27 |        1172121.78 |
+| 2025-07  |                 41 |                      37 |        2427697.37 |
+| 2025-08  |                 33 |                      29 |        1625223.81 |
+| 2025-09  |                 41 |                      38 |        2915977.50 |
+| 2025-10  |                 44 |                      36 |        2226175.21 |
+| 2025-11  |                 32 |                      25 |        1134540.80 |
+| 2025-12  |                 49 |                      44 |        2705320.88 |
++----------+--------------------+-------------------------+-------------------+
++------------------+--------------+----------------+
+| Transaction_Type | Transactions | Percent_Of_All |
++------------------+--------------+----------------+
+| Deposit          |          169 |           40.2 |
+| Withdrawal       |          142 |           33.8 |
+| Transfer         |          109 |           26.0 |
++------------------+--------------+----------------+
++--------------------+------------------+--------------+-----------------+
+| Transaction_Status | Transaction_Type | Transactions | Amount_Involved |
++--------------------+------------------+--------------+-----------------+
+| Failed             | Deposit          |            2 |        85530.07 |
+| Failed             | Transfer         |            8 |       386655.79 |
+| Failed             | Withdrawal       |           18 |       450075.26 |
+| Pending            | Deposit          |            7 |       248128.70 |
+| Pending            | Transfer         |            9 |       544251.71 |
+| Pending            | Withdrawal       |            5 |       281785.98 |
++--------------------+------------------+--------------+-----------------+
++----------------+------------+------------------+--------------------+---------------------+--------------------+---------------------------+
+| Transaction_ID | Account_ID | Transaction_Type | Transaction_Amount | Transaction_Date    | Transaction_Status | Description               |
++----------------+------------+------------------+--------------------+---------------------+--------------------+---------------------------+
+|              1 |         38 | Withdrawal       |           14150.00 | 2025-01-01 15:44:48 | Failed             | Insurance premium         |
+|              2 |         64 | Withdrawal       |           11750.00 | 2025-01-03 13:22:09 | Failed             | Online shopping           |
+|             28 |         33 | Withdrawal       |           24962.49 | 2025-01-20 09:28:23 | Failed             | ATM withdrawal            |
+|             43 |         67 | Transfer         |           13100.00 | 2025-02-14 19:16:56 | Failed             | UPI transfer              |
+|             44 |         26 | Transfer         |            3637.72 | 2025-02-14 20:25:01 | Failed             | Fund transfer to savings  |
+|             68 |         73 | Withdrawal       |           58481.48 | 2025-03-03 16:24:17 | Failed             | Rent payment              |
+|             79 |         70 | Withdrawal       |           23400.00 | 2025-03-16 10:39:02 | Failed             | Online shopping           |
+|            120 |         49 | Withdrawal       |           28550.00 | 2025-04-27 09:46:05 | Failed             | POS purchase              |
+|            129 |         25 | Withdrawal       |            9175.50 | 2025-05-05 09:46:34 | Failed             | Insurance premium         |
+|            142 |         24 | Withdrawal       |           12825.50 | 2025-05-16 18:13:47 | Failed             | Rent payment              |
+|            148 |         18 | Deposit          |           31800.00 | 2025-05-23 09:39:29 | Failed             | Cash deposit at branch    |
+|            184 |          9 | Transfer         |          172217.07 | 2025-07-03 11:58:27 | Failed             | Transfer to family        |
+|            219 |         18 | Transfer         |           39825.50 | 2025-07-24 09:50:53 | Failed             | Transfer to family        |
+|            222 |         12 | Transfer         |            7175.50 | 2025-08-02 11:43:40 | Failed             | Loan EMI transfer         |
+|            237 |         50 | Transfer         |           14100.00 | 2025-08-10 13:53:34 | Failed             | IMPS transfer             |
+|            239 |         14 | Withdrawal       |           19250.00 | 2025-08-10 17:34:13 | Failed             | Electricity bill payment  |
+|            283 |         25 | Withdrawal       |           28150.00 | 2025-09-17 12:20:26 | Failed             | Cash withdrawal at branch |
+|            306 |          9 | Withdrawal       |           19100.00 | 2025-10-09 09:31:36 | Failed             | ATM withdrawal            |
+|            315 |         27 | Withdrawal       |           17350.00 | 2025-10-13 18:30:17 | Failed             | Insurance premium         |
+|            319 |         73 | Transfer         |           99650.00 | 2025-10-16 09:13:38 | Failed             | Transfer to family        |
+|            335 |         47 | Withdrawal       |            5650.00 | 2025-10-24 11:14:13 | Failed             | Insurance premium         |
+|            336 |          9 | Deposit          |           53730.07 | 2025-10-25 16:12:44 | Failed             | Refund received           |
+|            341 |          9 | Withdrawal       |           29350.00 | 2025-11-02 19:43:42 | Failed             | POS purchase              |
+|            365 |          9 | Withdrawal       |           96949.00 | 2025-11-17 08:24:16 | Failed             | Insurance premium         |
+|            367 |         67 | Withdrawal       |           16825.50 | 2025-11-20 15:32:44 | Failed             | Electricity bill payment  |
+|            406 |         58 | Withdrawal       |           15550.00 | 2025-12-19 11:24:55 | Failed             | POS purchase              |
+|            413 |         14 | Transfer         |           36950.00 | 2025-12-24 15:12:30 | Failed             | Loan EMI transfer         |
+|            416 |         50 | Withdrawal       |           18605.79 | 2025-12-25 13:23:34 | Failed             | Cash withdrawal at branch |
+|             17 |         14 | Transfer         |           15400.00 | 2025-01-16 13:32:07 | Pending            | Loan EMI transfer         |
+|             25 |         49 | Deposit          |           16425.50 | 2025-01-19 14:31:42 | Pending            | Cheque deposit            |
+|             27 |         10 | Deposit          |            4204.20 | 2025-01-19 19:26:27 | Pending            | Interest credit           |
+|             95 |          9 | Withdrawal       |          113750.00 | 2025-04-06 13:53:50 | Pending            | Rent payment              |
+|            119 |         50 | Transfer         |           37775.50 | 2025-04-26 18:25:27 | Pending            | Loan EMI transfer         |
+|            152 |         32 | Deposit          |           84899.00 | 2025-06-02 15:25:47 | Pending            | Cash deposit at branch    |
+|            178 |         17 | Transfer         |          103100.00 | 2025-06-23 19:21:54 | Pending            | UPI transfer              |
+|            190 |          9 | Transfer         |          170076.21 | 2025-07-05 20:24:36 | Pending            | Transfer to family        |
+|            192 |         70 | Transfer         |           18150.00 | 2025-07-06 10:13:49 | Pending            | Loan EMI transfer         |
+|            224 |          9 | Withdrawal       |          101298.03 | 2025-08-02 15:41:08 | Pending            | ATM withdrawal            |
+|            287 |         22 | Transfer         |          137450.00 | 2025-09-18 15:36:23 | Pending            | NEFT transfer             |
+|            295 |         33 | Withdrawal       |           15098.85 | 2025-09-27 15:23:46 | Pending            | Online shopping           |
+|            300 |         49 | Transfer         |           18450.00 | 2025-10-04 11:57:20 | Pending            | NEFT transfer             |
+|            309 |         25 | Withdrawal       |           27425.50 | 2025-10-09 16:31:29 | Pending            | Insurance premium         |
+|            337 |         31 | Deposit          |           12350.00 | 2025-10-26 15:27:42 | Pending            | Refund received           |
+|            343 |         65 | Deposit          |           44550.00 | 2025-11-07 14:26:41 | Pending            | Client payment received   |
+|            346 |         15 | Transfer         |           37000.00 | 2025-11-08 08:46:29 | Pending            | Transfer to family        |
+|            349 |          3 | Withdrawal       |           24213.60 | 2025-11-10 12:32:58 | Pending            | ATM withdrawal            |
+|            369 |         12 | Transfer         |            6850.00 | 2025-11-22 15:21:14 | Pending            | Fund transfer to savings  |
+|            400 |         27 | Deposit          |           42600.00 | 2025-12-15 12:30:54 | Pending            | Cash deposit at branch    |
+|            419 |         50 | Deposit          |           43100.00 | 2025-12-27 10:13:43 | Pending            | Refund received           |
++----------------+------------+------------------+--------------------+---------------------+--------------------+---------------------------+
++------------+-------------+----------+--------------------+
+| Account_ID | Customer_ID | Tx_Count | Avg_Tx_Per_Account |
++------------+-------------+----------+--------------------+
+|          9 |          18 |       52 |               7.00 |
+|         14 |          31 |       33 |               7.00 |
+|         50 |          36 |       24 |               7.00 |
+|         73 |          41 |       22 |               7.00 |
++------------+-------------+----------+--------------------+
++-----------+--------------------------------+-------------------------+--------------------------+
+| Branch_ID | Branch_Name                    | Successful_Transactions | Total_Transaction_Amount |
++-----------+--------------------------------+-------------------------+--------------------------+
+|         2 | Delhi Connaught Place Branch   |                     161 |               8313440.52 |
+|         1 | Mumbai Fort Branch             |                      40 |               2940590.01 |
+|        11 | Chandigarh Sector 17 Branch    |                      22 |               2578120.51 |
+|         3 | Bengaluru MG Road Branch       |                      58 |               2357229.17 |
+|         5 | Chennai T Nagar Branch         |                      29 |               2349863.41 |
+|        10 | Lucknow Hazratganj Branch      |                      21 |                804321.03 |
+|         7 | Pune Koregaon Park Branch      |                      14 |                727237.08 |
+|         4 | Hyderabad Banjara Hills Branch |                      13 |                630911.88 |
+|         6 | Kolkata Park Street Branch     |                       6 |                130866.66 |
+|         8 | Ahmedabad CG Road Branch       |                       7 |                104597.67 |
+|         9 | Jaipur MI Road Branch          |                       0 |                     0.00 |
+|        12 | Kochi Marine Drive Branch      |                       0 |                     0.00 |
++-----------+--------------------------------+-------------------------+--------------------------+
++--------------+-------------------+
+| Loans_Issued | Total_Loan_Amount |
++--------------+-------------------+
+|           25 |       37990000.00 |
++--------------+-------------------+
++-------------+-----------------+-------+-------------------+
+| Customer_ID | Customer_Name   | Loans | Total_Loan_Amount |
++-------------+-----------------+-------+-------------------+
+|          25 | Rekha Malhotra  |     2 |        8605000.00 |
+|          36 | Gaurav Rao      |     1 |        6765000.00 |
+|          31 | Lakshmi Agarwal |     2 |        3445000.00 |
+|          42 | Anjali Joshi    |     1 |        2910000.00 |
+|          21 | Arjun Shah      |     2 |        2820000.00 |
++-------------+-----------------+-------+-------------------+
++-------------+-----------------+-------+-------------------+-------------------+
+| Customer_ID | Customer_Name   | Loans | Loan_Types        | Total_Loan_Amount |
++-------------+-----------------+-------+-------------------+-------------------+
+|          25 | Rekha Malhotra  |     2 | Home,Car          |        8605000.00 |
+|          31 | Lakshmi Agarwal |     2 | Personal,Home     |        3445000.00 |
+|          21 | Arjun Shah      |     2 | Business,Personal |        2820000.00 |
+|          43 | Pooja Bose      |     2 | Business,Personal |         825000.00 |
+|          35 | Tarun Saxena    |     2 | Personal,Personal |         370000.00 |
++-------------+-----------------+-------+-------------------+-------------------+
++-----------+-------+---------------------------+----------+----------+
+| Loan_Type | Loans | Avg_Interest_Rate_Percent | Min_Rate | Max_Rate |
++-----------+-------+---------------------------+----------+----------+
+| Personal  |     8 |                     12.52 |    11.06 |    14.35 |
+| Business  |     4 |                     11.88 |    10.23 |    13.32 |
+| Car       |     5 |                     10.16 |     9.32 |    10.47 |
+| Education |     4 |                      9.24 |     8.61 |     9.95 |
+| Home      |     4 |                      8.29 |     8.13 |     8.44 |
++-----------+-------+---------------------------+----------+----------+
++---------+-------------+-----------+-------------+----------------------+----------------------+
+| Loan_ID | Customer_ID | Loan_Type | Loan_Status | Instalments_Required | Instalments_Received |
++---------+-------------+-----------+-------------+----------------------+----------------------+
+|       1 |          24 | Car       | Active      |                   48 |                   18 |
+|       2 |          21 | Business  | Active      |                   36 |                   19 |
+|       3 |          15 | Personal  | Active      |                   12 |                    7 |
+|       4 |          25 | Home      | Active      |                  180 |                    7 |
+|       5 |          35 | Personal  | Active      |                   36 |                   20 |
+|       6 |          33 | Business  | Active      |                   36 |                   12 |
+|       7 |          43 | Business  | Active      |                   36 |                   18 |
+|       9 |          11 | Car       | Active      |                   60 |                    3 |
+|      10 |          50 | Car       | Active      |                   60 |                   22 |
+|      11 |          36 | Home      | Active      |                  120 |                   20 |
+|      12 |           5 | Education | Active      |                   60 |                   16 |
+|      13 |          23 | Car       | Active      |                   36 |                   11 |
+|      14 |          13 | Education | Active      |                   60 |                    4 |
+|      15 |          26 | Education | Active      |                   60 |                   22 |
+|      16 |          38 | Personal  | Active      |                   24 |                    7 |
+|      17 |          42 | Business  | Active      |                   36 |                    4 |
+|      19 |          58 | Education | Active      |                   60 |                    5 |
+|      20 |          49 | Personal  | Active      |                   24 |                    9 |
+|      21 |          25 | Car       | Active      |                   36 |                    4 |
+|      22 |          21 | Personal  | Active      |                   24 |                    6 |
+|      23 |          31 | Home      | Active      |                  120 |                   17 |
+|      18 |          31 | Personal  | Closed      |                   12 |                   12 |
+|      24 |          35 | Personal  | Closed      |                   12 |                   12 |
+|      25 |          43 | Personal  | Closed      |                   12 |                   12 |
++---------+-------------+-----------+-------------+----------------------+----------------------+
++-------------+-------+-------------------+
+| Loan_Status | Loans | Total_Loan_Amount |
++-------------+-------+-------------------+
+| Active      |    21 |       34830000.00 |
+| Defaulted   |     1 |        2710000.00 |
+| Closed      |     3 |         450000.00 |
++-------------+-------+-------------------+
++---------+-------------+-----------+-------------+-----------------+----------------------+---------------------+--------------------+
+| Loan_ID | Customer_ID | Loan_Type | Loan_Status | Instalments_Due | Instalments_Received | Instalments_Overdue | Est_Overdue_Amount |
++---------+-------------+-----------+-------------+-----------------+----------------------+---------------------+--------------------+
+|       8 |          29 | Home      | Defaulted   |              12 |                    4 |                   8 |          187321.60 |
+|       3 |          15 | Personal  | Active      |              12 |                    7 |                   5 |           85168.20 |
+|      11 |          36 | Home      | Active      |              23 |                   20 |                   3 |          247953.54 |
+|       9 |          11 | Car       | Active      |               5 |                    3 |                   2 |           42789.92 |
+|      13 |          23 | Car       | Active      |              13 |                   11 |                   2 |           42492.00 |
+|       6 |          33 | Business  | Active      |              13 |                   12 |                   1 |           59796.77 |
+|      17 |          42 | Business  | Active      |               5 |                    4 |                   1 |           98498.53 |
+|      20 |          49 | Personal  | Active      |              10 |                    9 |                   1 |            8405.30 |
++---------+-------------+-----------+-------------+-----------------+----------------------+---------------------+--------------------+
++---------+---------------+-----------------+---------------+
+| Loan_ID | Late_Payments | Missed_Payments | Missed_Amount |
++---------+---------------+-----------------+---------------+
+|       8 |             0 |               7 |     163906.40 |
+|       3 |             1 |               4 |      68134.56 |
+|       9 |             0 |               2 |      42789.92 |
+|      11 |             6 |               1 |      82651.18 |
+|      17 |             2 |               1 |      98498.53 |
+|      20 |             2 |               1 |       8405.30 |
+|      13 |             0 |               1 |      21246.00 |
+|       1 |             3 |               0 |          0.00 |
+|      15 |             3 |               0 |          0.00 |
+|       2 |             2 |               0 |          0.00 |
+|      21 |             2 |               0 |          0.00 |
+|      23 |             2 |               0 |          0.00 |
+|       4 |             1 |               0 |          0.00 |
+|       5 |             1 |               0 |          0.00 |
+|       7 |             1 |               0 |          0.00 |
+|      10 |             1 |               0 |          0.00 |
+|      18 |             1 |               0 |          0.00 |
+|      24 |             1 |               0 |          0.00 |
++---------+---------------+-----------------+---------------+
++----------------+-------------+------------+
+| Payment_Status | Instalments | Amount     |
++----------------+-------------+------------+
+| Late           |          29 | 1326159.55 |
+| Missed         |          17 |  485631.89 |
+| Paid           |         262 | 7845291.73 |
++----------------+-------------+------------+
++---------------------------+
+| Total_Repayments_Received |
++---------------------------+
+|                9171451.28 |
++---------------------------+
++------------------------+
+| Second_Highest_Balance |
++------------------------+
+|             2310480.75 |
++------------------------+
++------------------------+
+| Second_Highest_Balance |
++------------------------+
+|             2310480.75 |
++------------------------+
++------------+-------------+-----------------+
+| Account_ID | Customer_ID | Account_Balance |
++------------+-------------+-----------------+
+|         17 |          22 |      2310480.75 |
++------------+-------------+-----------------+
++-------------+-----------------+--------------+-------------+-------------------+
+| Customer_ID | Customer_Name   | Total_Amount | Amount_Rank | Amount_Dense_Rank |
++-------------+-----------------+--------------+-------------+-------------------+
+|          18 | Nitin Kulkarni  |   4731505.38 |           1 |                 1 |
+|          41 | Priya Pillai    |   2569472.92 |           2 |                 2 |
+|          22 | Rohit Nair      |   1373219.57 |           3 |                 3 |
+|          60 | Vikram Pillai   |   1300019.47 |           4 |                 4 |
+|          51 | Simran Singh    |   1195594.17 |           5 |                 5 |
+|          45 | Kavita Nair     |   1087698.82 |           6 |                 6 |
+|          31 | Lakshmi Agarwal |    653083.94 |           7 |                 7 |
+|          36 | Gaurav Rao      |    603906.90 |           8 |                 8 |
+|          27 | Amit Menon      |    603308.45 |           9 |                 9 |
+|          44 | Neha Iyer       |    521393.78 |          10 |                10 |
+|          48 | Joseph Kapoor   |    515753.46 |          11 |                11 |
+|          58 | Swati Verma     |    509894.07 |          12 |                12 |
+|          37 | Aditya Chopra   |    442100.00 |          13 |                13 |
+|           4 | Anita Gill      |    438449.00 |          14 |                14 |
+|          34 | Aditya Das      |    385417.00 |          15 |                15 |
++-------------+-----------------+--------------+-------------+-------------------+
++-------------+--------------------------------+-------------------------+--------------+
+| Volume_Rank | Branch_Name                    | Successful_Transactions | Total_Amount |
++-------------+--------------------------------+-------------------------+--------------+
+|           1 | Delhi Connaught Place Branch   |                     161 |   8313440.52 |
+|           2 | Bengaluru MG Road Branch       |                      58 |   2357229.17 |
+|           3 | Mumbai Fort Branch             |                      40 |   2940590.01 |
+|           4 | Chennai T Nagar Branch         |                      29 |   2349863.41 |
+|           5 | Chandigarh Sector 17 Branch    |                      22 |   2578120.51 |
+|           6 | Lucknow Hazratganj Branch      |                      21 |    804321.03 |
+|           7 | Pune Koregaon Park Branch      |                      14 |    727237.08 |
+|           8 | Hyderabad Banjara Hills Branch |                      13 |    630911.88 |
+|           9 | Ahmedabad CG Road Branch       |                       7 |    104597.67 |
+|          10 | Kolkata Park Street Branch     |                       6 |    130866.66 |
+|          11 | Jaipur MI Road Branch          |                       0 |         0.00 |
+|          11 | Kochi Marine Drive Branch      |                       0 |         0.00 |
++-------------+--------------------------------+-------------------------+--------------+
++-------------+----------------+------------+--------------+-----------------+---------------------+
+| Customer_ID | Customer_Name  | Account_ID | Account_Type | Account_Balance | Overall_Avg_Balance |
++-------------+----------------+------------+--------------+-----------------+---------------------+
+|          60 | Vikram Pillai  |         16 | Current      |      2845120.50 |           120479.09 |
+|          22 | Rohit Nair     |         17 | Current      |      2310480.75 |           120479.09 |
+|          12 | Mohit Khan     |         61 | Current      |       594681.55 |           120479.09 |
+|          22 | Rohit Nair     |         25 | Savings      |       310305.18 |           120479.09 |
+|          36 | Gaurav Rao     |         50 | Savings      |       309877.88 |           120479.09 |
+|          45 | Kavita Nair    |         43 | Current      |       241366.31 |           120479.09 |
+|          32 | Kavita Yadav   |         13 | Salary       |       231314.84 |           120479.09 |
+|          11 | Deepak Shah    |         67 | Savings      |       223156.29 |           120479.09 |
+|          52 | Lakshmi Thakur |         31 | Savings      |       170464.05 |           120479.09 |
+|          51 | Simran Singh   |         35 | Current      |       145119.06 |           120479.09 |
+|          41 | Priya Pillai   |         73 | Current      |       138967.71 |           120479.09 |
+|          48 | Joseph Kapoor  |         29 | Current      |       129630.98 |           120479.09 |
++-------------+----------------+------------+--------------+-----------------+---------------------+
++----------+--------------+-----------------------+--------------------+
+| Tx_Month | Total_Amount | Previous_Month_Amount | MoM_Growth_Percent |
++----------+--------------+-----------------------+--------------------+
+| 2025-01  |   1595888.39 |                  NULL |               NULL |
+| 2025-02  |   1229529.54 |            1595888.39 |             -22.96 |
+| 2025-03  |   1601822.18 |            1229529.54 |              30.28 |
+| 2025-04  |   1198814.59 |            1601822.18 |             -25.16 |
+| 2025-05  |   1104065.89 |            1198814.59 |              -7.90 |
+| 2025-06  |   1172121.78 |            1104065.89 |               6.16 |
+| 2025-07  |   2427697.37 |            1172121.78 |             107.12 |
+| 2025-08  |   1625223.81 |            2427697.37 |             -33.05 |
+| 2025-09  |   2915977.50 |            1625223.81 |              79.42 |
+| 2025-10  |   2226175.21 |            2915977.50 |             -23.66 |
+| 2025-11  |   1134540.80 |            2226175.21 |             -49.04 |
+| 2025-12  |   2705320.88 |            1134540.80 |             138.45 |
++----------+--------------+-----------------------+--------------------+
++--------------------+--------------+------------+
+| Transaction_Status | Transactions | Percentage |
++--------------------+--------------+------------+
+| Successful         |          371 |      88.33 |
+| Failed             |           28 |       6.67 |
+| Pending            |           21 |       5.00 |
++--------------------+--------------+------------+
++----------------------------+------------------------+
+| Successful_Pct_Of_Finished | Failed_Pct_Of_Finished |
++----------------------------+------------------------+
+|                      92.98 |                   7.02 |
++----------------------------+------------------------+
++-------------+-----------------+-------+-----------------+
+| Customer_ID | Customer_Name   | Loans | Active_Accounts |
++-------------+-----------------+-------+-----------------+
+|          11 | Deepak Shah     |     1 |               1 |
+|          13 | Sneha Agarwal   |     1 |               2 |
+|          15 | Shreya Verma    |     1 |               2 |
+|          23 | Ritu Verma      |     1 |               1 |
+|          26 | Shreya Thakur   |     1 |               1 |
+|          29 | Ravi Menon      |     1 |               2 |
+|          31 | Lakshmi Agarwal |     2 |               1 |
+|          33 | Arjun Sharma    |     1 |               1 |
+|          35 | Tarun Saxena    |     2 |               1 |
+|          36 | Gaurav Rao      |     1 |               2 |
+|          42 | Anjali Joshi    |     1 |               2 |
+|          43 | Pooja Bose      |     2 |               2 |
+|          49 | Ravi Saxena     |     1 |               1 |
+|          50 | Gurpreet Verma  |     1 |               1 |
+|          58 | Swati Verma     |     1 |               1 |
++-------------+-----------------+-------+-----------------+

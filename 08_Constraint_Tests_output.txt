@@ -1,0 +1,21 @@
+-- Real error messages produced by the six constraint tests in 08_Views_Indexes.sql (section 5)
+-- (MySQL 8.0.46, mysql client). Each statement was run on its own against a freshly loaded database.
+
+Statement: INSERT INTO Transactions (Account_ID, Transaction_Type, Transaction_Amount, Transaction_Date, Transaction_Status, Description) VALUES (1, 'Deposit', -500.00, '2025-12-31 10:00:00', 'Successful', 'invalid amount');
+ERROR 3819 (HY000) at line 1: Check constraint 'chk_tx_amount' is violated.
+
+Statement: INSERT INTO Transactions (Account_ID, Transaction_Type, Transaction_Amount, Transaction_Date, Transaction_Status, Description) VALUES (99999, 'Deposit', 500.00, '2025-12-31 10:00:00', 'Successful', 'orphan row');
+ERROR 1452 (23000) at line 1: Cannot add or update a child row: a foreign key constraint fails (`BankingAnalysis`.`Transactions`, CONSTRAINT `fk_transactions_acct` FOREIGN KEY (`Account_ID`) REFERENCES `Accounts` (`Account_ID`) ON DELETE RESTRICT ON UPDATE CASCADE)
+
+Statement: INSERT INTO Customers (First_Name, Last_Name, Email, Phone, Age, Gender, City, Registration_Date) SELECT 'Dup', 'Mail', Email, '9111111111', 40, 'Male', 'Delhi', '2025-01-01' FROM Customers WHERE Customer_ID = 1;
+ERROR 1062 (23000) at line 1: Duplicate entry 'kavita.malhotra@example.com' for key 'Customers.uq_customers_email'
+
+Statement: INSERT INTO Customers (First_Name, Last_Name, Email, Phone, Age, Gender, City, Registration_Date) VALUES ('Minor', 'Test', 'minor@example.com', '9222222222', 15, 'Male', 'Delhi', '2025-01-01');
+ERROR 3819 (HY000) at line 1: Check constraint 'chk_customers_age' is violated.
+
+Statement: UPDATE Accounts SET Account_Balance = -10 WHERE Account_ID = 1;
+ERROR 3819 (HY000) at line 1: Check constraint 'chk_accounts_balance' is violated.
+
+Statement: DELETE FROM Customers WHERE Customer_ID = 1;
+ERROR 1451 (23000) at line 1: Cannot delete or update a parent row: a foreign key constraint fails (`BankingAnalysis`.`Accounts`, CONSTRAINT `fk_accounts_customer` FOREIGN KEY (`Customer_ID`) REFERENCES `Customers` (`Customer_ID`) ON DELETE RESTRICT ON UPDATE CASCADE)
+
